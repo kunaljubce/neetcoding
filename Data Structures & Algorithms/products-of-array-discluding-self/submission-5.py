@@ -1,0 +1,35 @@
+class Solution:
+    def productExceptSelf(self, nums: List[int]) -> List[int]:
+        # Complexity: O(n^2)
+        # arr = []
+        # for idx, i in enumerate(nums):
+        #     result = 1
+        #     for idx1, j in enumerate(nums):
+        #         if idx != idx1:
+        #             result *= j
+        #     arr.append(result)
+
+        # return arr
+
+        # Complexity: O(n)
+        n = len(nums)
+        prefix = [1] * n
+        suffix = [1] * n
+        p_idx = 1
+        s_idx = len(nums) - 2
+        while p_idx < n:
+            prefix[p_idx] = prefix[p_idx - 1] * nums[p_idx - 1]
+            p_idx += 1
+        while s_idx >= 0:
+            suffix[s_idx] = suffix[s_idx + 1] * nums[s_idx + 1]
+            s_idx -= 1
+        
+        result = []
+        for idx in range(n):
+            result.append(prefix[idx] * suffix[idx])
+
+        return result
+
+
+
+
